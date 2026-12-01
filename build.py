@@ -91,7 +91,23 @@ def floating_whatsapp(path):
     url=f'https://wa.me/{PHONE}?text={quote(message)}'
     return f'''<a class="whatsapp-float" href="{url}" target="_blank" rel="noopener" aria-label="Chat with Shiva Exim on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.5L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.2Z"/><path d="m8 7.3 1.5-.2 1.1 2.6-1 1c.7 1.4 1.7 2.4 3.1 3.1l1-1 2.6 1.1-.2 1.5c-.1 1-1.2 1.5-2.2 1.2-4-1.1-6.4-3.5-7.5-7.5-.3-1 .2-2.1 1.2-2.2Z"/></svg><span>WhatsApp</span></a>'''
 
+def _fit_title(title):
+    full=f'{title} | Shiva Exim'
+    if len(full)<=70: return full
+    if len(title)<=70: return title
+    for sep in (' — ',': '):
+        if sep in title and 30<=len(title.split(sep)[0])<=70: return title.split(sep)[0]
+    return title[:68].rsplit(' ',1)[0]
+
+def _fit_desc(desc):
+    if len(desc)<=160: return desc
+    cut=desc[:159]
+    i=max(cut.rfind('. '),cut.rfind('.'))
+    if i>=80: return cut[:i+1]
+    return desc[:156].rsplit(' ',1)[0].rstrip(',;:—-')+'…'
+
 def shell(path,title,desc,body,active=''):
+    page_title=_fit_title(title); desc=_fit_desc(desc)
     target=OUT/path/'index.html' if path else OUT/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
     url=BASE+'/'+(path+'/' if path else '')
@@ -111,7 +127,7 @@ def shell(path,title,desc,body,active=''):
     header_html=header_html.replace('href="/', 'href="'+BASE+'/')
     footer_html=footer_html.replace('href="/', 'href="'+BASE+'/')
     verification_tag = '<meta name="yandex-verification" content="10f9f63f884fce6f" />' if not path else ''
-    target.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{verification_tag}<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | Shiva Exim</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="index, follow"><meta name="theme-color" content="#173c2f"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)} | Shiva Exim"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_image}"><link rel="icon" href="/assets/shiva-exim-logo.jpeg" type="image/jpeg"><link rel="stylesheet" href="/styles.css"><script type="application/ld+json">{json.dumps(schema)}</script><script defer src="/analytics.js"></script><script defer src="/app.js"></script></head><body><a class="skip" href="#main">Skip to content</a>{header_html}<main id="main">{body}</main>{footer_html}{floating_whatsapp(path)}</body></html>''',encoding='utf-8')
+    target.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{verification_tag}<meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(page_title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="index, follow"><meta name="theme-color" content="#173c2f"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)} | Shiva Exim"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_image}"><link rel="icon" href="/assets/shiva-exim-logo.jpeg" type="image/jpeg"><link rel="stylesheet" href="/styles.css"><script type="application/ld+json">{json.dumps(schema)}</script><script defer src="/analytics.js"></script><script defer src="/app.js"></script></head><body><a class="skip" href="#main">Skip to content</a>{header_html}<main id="main">{body}</main>{footer_html}{floating_whatsapp(path)}</body></html>''',encoding='utf-8')
 
 def intro(label,title,text): return f'<section class="page-intro wrap"><span class="eyebrow">{label}</span><h1>{title}</h1><p>{text}</p></section>'
 def process(): return '''<section class="process wrap"><div class="section-heading"><div><span class="eyebrow">A CLEAR START</span><h2>From enquiry to agreed terms.</h2></div><p>Every requirement is different. The details come first.</p></div><div class="process-grid"><div><span>01</span><h3>Share your requirement</h3><p>Tell us the product, quantity, destination, packing and preferred delivery period.</p></div><div><span>02</span><h3>Confirm the specification</h3><p>Discuss grade, sample needs and any destination-specific documentation.</p></div><div><span>03</span><h3>Review the quotation</h3><p>Agree on availability, price, shipment terms, payment and timing before proceeding.</p></div></div></section>'''

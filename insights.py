@@ -369,11 +369,11 @@ def render_insights(shell, intro, base):
 # December 2026 market update (added 1 Dec 2026)
 POSTS.append({
  'slug': 'december-2026-cumin-sowing-gujarat-unjha-prices',
- 'title': 'December 2026 cumin update: Gujarat sowing behind last year, Unjha prices after the November correction',
+ 'title': 'December 2026 cumin update: Gujarat sowing down 23%, Unjha prices',
  'category': 'MARKET UPDATE',
  'date': '2026-12-01',
  'display_date': '1 December 2026',
- 'summary': 'Reported Gujarat cumin sowing is about 23% behind last year at the end of November. What that means — and does not yet mean — for 2027 new-crop cumin, with late-November Unjha and FOB price levels and a fennel note.',
+ 'summary': 'Gujarat cumin sowing is about 23% behind last year. What it means for 2027 new-crop cumin, plus late-November Unjha and FOB prices and a fennel note.',
  'body': '\n'
  '<p class="lead">At the start of December, the cumin story is acreage. Reported Gujarat sowing is clearly behind last year, but December is still inside the normal planting window, so the final area — and the 2027 crop — is not decided yet.</p>\n'
  '<h2>Gujarat cumin sowing: about 23% behind last year</h2>\n'
