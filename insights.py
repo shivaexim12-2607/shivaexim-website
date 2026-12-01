@@ -365,3 +365,33 @@ def render_insights(shell, intro, base):
         shell(path,p['title'],p['summary'],body,'Market Insights')
         paths.append(path)
     return paths
+
+# December 2026 market update (added 1 Dec 2026)
+POSTS.append({
+ 'slug': 'december-2026-cumin-sowing-gujarat-unjha-prices',
+ 'title': 'December 2026 cumin update: Gujarat sowing behind last year, Unjha prices after the November correction',
+ 'category': 'MARKET UPDATE',
+ 'date': '2026-12-01',
+ 'display_date': '1 December 2026',
+ 'summary': 'Reported Gujarat cumin sowing is about 23% behind last year at the end of November. What that means — and does not yet mean — for 2027 new-crop cumin, with late-November Unjha and FOB price levels and a fennel note.',
+ 'body': '\n'
+ '<p class="lead">At the start of December, the cumin story is acreage. Reported Gujarat sowing is clearly behind last year, but December is still inside the normal planting window, so the final area — and the 2027 crop — is not decided yet.</p>\n'
+ '<h2>Gujarat cumin sowing: about 23% behind last year</h2>\n'
+ '<p>According to a <a href="https://commodity-board.com/cumin-sowing-slump-in-gujarat-adds-quiet-support-to-prices">30 November 2026 report by CMB News</a>, Gujarat cumin sowing for 2026/27 stood at about <strong>150,512 hectares</strong>, against about <strong>194,775 hectares</strong> on the same date last season — roughly 22.7% lower. That is about 31% of the state’s normal cumin area of 482,014 hectares. The same report says Gujarat’s total rabi area is about 26.5% lower than last year, while mustard area is up about 8.4%.</p>\n'
+ '<p>The report does not name the source of these sowing figures. We will compare them with the Gujarat agriculture department’s weekly sowing data when we next update this page.</p>\n'
+ '<p><strong>Our interpretation:</strong> a slow start is not the same as a small final area. Cumin in Gujarat is commonly sown from the <a href="http://eagri.org/eagri50/HORT282/pdf/lec06.pdf">first week of November to the first week of December</a>, so the next two to three weeks of planting matter more than the 30 November number. If the gap to last year is still large by mid-December, it becomes a stronger signal for 2027 supply. Mustard gaining area at cumin’s expense is the pattern to watch.</p>\n'
+ '<h2>Crop size: smaller this year, next crop still open</h2>\n'
+ '<p>A <a href="https://commodity-board.com/indian-jeera-prices-correct-sharply-as-heavy-stocks-meet-early-sowing">27 November CMB News report</a> cites industry projections that India’s cumin crop for the current marketing year is around <strong>90–92 lakh bags</strong>, against about 1.10 crore bags in the previous season. These are trade estimates for the crop now being sold, not a forecast of the crop that will be harvested from February 2027.</p>\n'
+ '<h2>Prices: a sharp November correction, then sideways</h2>\n'
+ '<p>Cumin rallied strongly earlier in the season. CMB News reports Unjha levels rising from about USD 2,327–2,432 per tonne to USD 3,120–3,173 per tonne before futures selling and early sowing news brought prices down in the second half of November. By 27–28 November, <a href="https://commodity-board.com/indian-cumin-prices-edge-higher-on-tight-spot-supply">Unjha APMC spot auctions were reported in the mid ₹24,000–27,000 per quintal band</a>. Export indications for 98% cumin FOB Gujarat–Unjha were assessed at <strong>EUR 2.28/kg on 21 November</strong> and <strong>EUR 2.32/kg in the 30 November report</strong>.</p>\n'
+ '<p>These are third-party indications for a standard 98% grade. Europe-quality machine-cleaned or sortexed cumin with pesticide (MRL) testing is priced separately, and any Shiva Exim offer is confirmed per lot with the quotation.</p>\n'
+ '<h2>Fennel: firm prices while the new crop is sown</h2>\n'
+ '<p>For fennel, a <a href="https://commodity-board.com/indian-fennel-seeds-edge-higher-on-firm-export-demand-and-thin-arrivals">November CMB News update</a> placed benchmark mandi prices around ₹110–130 per kg, with Unjha quoted near ₹110.9 per kg on 5 November, supported by export and domestic demand against seasonally thin arrivals. Fennel is sown in October–November, and new-crop arrivals usually peak from March to May.</p>\n'
+ '<h2>What this means for importers</h2>\n'
+ '<ul>\n'
+ '<li><strong>Now to January:</strong> shipments come from existing (old-crop) stock. Ask for a sample and test report from the actual lot you will receive.</li>\n'
+ '<li><strong>Mid-December:</strong> watch the final Gujarat and Rajasthan sowing figures. They are the first real clue to 2027 supply.</li>\n'
+ '<li><strong>February–April 2027:</strong> new-crop cumin arrives at Unjha. If you plan to buy new crop, agree specification and testing early, and keep crop-year labels on every quotation you compare.</li>\n'
+ '</ul>\n'
+ '<p>Shiva Exim is based in Mehsana, close to Unjha APMC. We will update this page as December sowing data comes in.</p>\n'
+})
