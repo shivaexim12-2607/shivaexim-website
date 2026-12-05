@@ -439,18 +439,26 @@
     "photo_note": "Representative hulled watermelon seed photograph; form and processing status are agreed with the quotation."
   },
   "oats": {
-    "author": "François Nguyen",
-    "source": "https://commons.wikimedia.org/wiki/File:Oat_grains.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "title": "File:Oat grains.jpg",
-    "description": "Oat grains",
+    "author": "Shiva Exim",
+    "source": "",
+    "license": "Own photo (Shiva Exim)",
+    "license_url": "",
+    "title": "Oats – Shiva Exim photo",
+    "description": "Oats",
     "name": "Oats",
     "subject": "oats",
+    "own_photo": true,
     "dimensions": [
-      1000,
-      1000
-    ]
+      1200,
+      800
+    ],
+    "extra_photos": [
+      {
+        "file": "oats-2.webp",
+        "alt": "Oats seen from the top and in close-up, photographed by Shiva Exim"
+      }
+    ],
+    "photo_note": "Photo: Shiva Exim. Sample photograph; grade, origin and packing of each lot are confirmed with the quotation."
   },
   "berseem-seeds": {
     "author": "Macleay Grass Man",

@@ -44,10 +44,13 @@ def render_card_photo(slug):
         return ''
     m = PHOTOGRAPHS[slug]
     subject = m.get('subject', m['name'].lower())
-    return f'<figure class="card-photo"><img src="/assets/products/{slug}-thumb.webp" alt="Representative photograph of {escape(subject)}" width="500" height="330" loading="lazy"></figure>'
+    alt = f"{m['name']} photographed by Shiva Exim" if m.get('own_photo') else f"Representative photograph of {subject}"
+    return f'<figure class="card-photo"><img src="/assets/products/{slug}-thumb.webp" alt="{escape(alt)}" width="500" height="330" loading="lazy"></figure>'
 
 def needs_credit(m):
     """CC0 and public-domain photos need no attribution; CC BY / BY-SA photos do."""
+    if m.get('own_photo'):
+        return False
     lic = m.get('license', '').lower()
     return not (lic.startswith('cc0') or lic.startswith('public domain'))
 
@@ -74,6 +77,8 @@ def render_media(slug, product=None):
         desc = product[4] if product else 'Discuss the product specification and shipment requirements with Shiva Exim.'
         form = product[5] if product else 'Confirmed with quotation'
         intent = 'supply' if product and product[2] == 'import' else 'buy'
-        return f'''<section class="product-visual wrap" aria-label="{escape(m['name'])} product photograph"><figure><img src="/assets/products/{slug}.webp" alt="Representative photograph of {escape(subject)}" loading="lazy" width="900" height="600">{credit_caption(m)}</figure><div><span class="eyebrow">A CLOSER LOOK</span><h2>{escape(m['name'])}</h2><p>{escape(desc)}</p><p><strong>Product form:</strong> {escape(form)}</p><a class="button" href="/contact/?product={slug}&amp;intent={intent}">Discuss your specification ↗</a><p class="small muted">Confirm the exact form, grade, sample, packing and destination requirements with your quotation.</p></div></section>'''
+        alt = f"{m['name']} photographed by Shiva Exim" if m.get('own_photo') else f"Representative photograph of {subject}"
+        extra = ''.join(f'<img src="/assets/products/{escape(x["file"])}" alt="{escape(x["alt"])}" loading="lazy" width="1200" height="800" style="margin-top:12px">' for x in m.get('extra_photos', []))
+        return f'''<section class="product-visual wrap" aria-label="{escape(m['name'])} product photograph"><figure><img src="/assets/products/{slug}.webp" alt="{escape(alt)}" loading="lazy" width="1200" height="800">{extra}{credit_caption(m)}</figure><div><span class="eyebrow">A CLOSER LOOK</span><h2>{escape(m['name'])}</h2><p>{escape(desc)}</p><p><strong>Product form:</strong> {escape(form)}</p><a class="button" href="/contact/?product={slug}&amp;intent={intent}">Discuss your specification ↗</a><p class="small muted">Confirm the exact form, grade, sample, packing and destination requirements with your quotation.</p></div></section>'''
     m = MEDIA[slug]
     return f'''<section class="product-visual wrap" aria-label="{escape(m['name'])} photograph and product guide"><figure><img src="/assets/products/{slug}.webp" alt="Representative photograph of {escape(m['name'].lower())} ({m['botanical']})" loading="lazy" width="900" height="600">{credit_caption(m)}</figure><div><span class="eyebrow">TAKE THE DETAILS WITH YOU</span><h2>A clear start to your enquiry.</h2><p>Download the product and specification guide for {escape(m['name'].lower())}. It includes listed quality options, the details to agree for each lot and our contact information.</p><a class="button" href="/downloads/{slug}-product-guide.pdf" download>Download product guide (PDF) ↓</a><p class="small muted">Detailed quality limits, packing, testing and documents are confirmed with the quotation. This guide is not a lot certificate or a stock offer.</p></div></section>'''
